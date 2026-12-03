@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character-Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  </head>
+  
+  <body>
+    <main>
+      <section class="panel bar">
+        <div class="flex-row">
+          <label for="characters-per-player">Characters per Player</label>
+          <input type="number" id="characters-per-player" min="1" value="1" />
+        </div>
+
+        <button type="button" id="generate-characters-button">
+          Generate
+        </button>
+      </section>
+
+      <section class="panel error" id="error-panel" hidden>
+        <p>Error</p>
+        <ul id="error"></ul>
+      </section>
+
+      <div class="panel-side-by-side">
+        <section class="panel">
+          <p>Player List</p>
+          <textarea name="players-input" id="players-input" rows="10" placeholder="Player 1&#10;Player 2&#10;..." style="min-height: 211px;" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel">
+          <p>Character List</p>
+          <div class="flex-row bar" style="padding-bottom: 16px;">
+            <select id="characters-preset-select">
+              <option value="">Choose Preset</option>
+            </select>
+
+            <button type="button" id="apply-characters-preset-button">
+              Apply
+            </button>
+          </div>
+          <textarea name="characters-input" id="characters-input" rows="10" placeholder="Character 1&#10;Character 2&#10;..." style="min-height: 160px;" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </section>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
