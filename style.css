@@ -34,6 +34,7 @@ main {
 }
 
 p {
+  font-family: InterVariable, sans-serif;
   margin: 0 0 1rem;
   font-size: 1rem;
   font-weight: bold;
@@ -41,6 +42,7 @@ p {
 
 button {
   background-color: var(--primary);
+  font-family: InterVariable, sans-serif;
   border: none;
   border-radius: 8px;
   padding: 0.5rem 1rem;
@@ -59,6 +61,7 @@ button:hover {
 
 input[type="number"] {
   background-color: var(--container);
+  font-family: InterVariable, sans-serif;
   border: none;
   border-radius: 8px;
   padding: 0.5rem 1rem;
@@ -88,6 +91,7 @@ textarea {
 select {
   background-color: var(--container);
   color: black;
+  font-family: InterVariable, sans-serif;
   flex: 1 1 auto;
   border: none;
   border-radius: 8px;
