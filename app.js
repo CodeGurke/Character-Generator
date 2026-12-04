@@ -102,5 +102,5 @@ applyCharactersPresetButton.addEventListener('click', () => {
 
   if (presetValue.length < 1) return;
 
-  characters.textContent = presets[presetValue]['characters'].join('\n');
+  characters.value = presets[presetValue]['characters'].join('\n');
 });
