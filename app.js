@@ -7,7 +7,7 @@ const error = document.getElementById('error');
 const generateButton = document.getElementById('generate-characters-button');
 const applyCharactersPresetButton = document.getElementById('apply-characters-preset-button');
 
-const playerCharacters = {};
+const playerData = {};
 
 // #region character presets
 
@@ -65,6 +65,8 @@ new ResizeObserver(() => {
 
 // #endregion
 
+// #region error functions
+
 function showError(message) {
   const line = document.createElement('li');
   line.textContent = message;
@@ -77,6 +79,8 @@ function clearError() {
   error.parentElement.hidden = true;
 }
 
+// #endregion
+
 function readTextarea(area) {
   return area.value
     .split(/\r?\n/)
@@ -84,17 +88,38 @@ function readTextarea(area) {
     .filter((line) => line.length > 0);
 }
 
+function pickRandomCharacter(player) {
+  const characterList = [...playerData[player]['availableCharacters']];
+  const character = characterList[Math.floor(Math.random() * characterList.length)];
+
+  playerData[player]['characters'].add(character);
+  playerData[player]['availableCharacters'].delete(character);
+}
+
 generateButton.addEventListener('click', () => {
   clearError();
 
-  const playerList = [...new Set(readTextarea(players))];
-  const characterList = [...new Set(readTextarea(characters))];
+  // clears Players on every new run to prevent trash players on reruns
+  Object.keys(playerData).forEach(key => delete playerData[key]);
+
+  const playerList = new Set(readTextarea(players));
+  const characterList = new Set(readTextarea(characters));
   const charactersPerPlayerNumber = charactersPerPlayer.value;
   
   if (playerList.length < 1) showError('Enter at least one player');
   if (characterList.length < 1) showError('Enter at least one character');
   if (characterList.length < charactersPerPlayerNumber) showError('There are less characters than characters per player');
   if (error.hasChildNodes()) return;
+
+  for (const player of playerList) {
+    playerData[player] = {'availableCharacters': new Set(characterList), 'characters': new Set()};
+
+    for (let i = 0; i < charactersPerPlayerNumber; i++) {
+      pickRandomCharacter(player);
+    }
+  }
+
+  console.log(playerData)
 });
 
 applyCharactersPresetButton.addEventListener('click', () => {
