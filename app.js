@@ -3,10 +3,12 @@ const players = document.getElementById('players-input');
 const characters = document.getElementById('characters-input');
 const charactersPreset = document.getElementById('characters-preset-select');
 const error = document.getElementById('error');
+const result = document.getElementById('result')
 
 const generateButton = document.getElementById('generate-characters-button');
 const applyCharactersPresetButton = document.getElementById('apply-characters-preset-button');
 
+// format: 'Player Name': {'availableCharacters': [], 'characters': []}
 const playerData = {};
 
 // #region character presets
@@ -96,8 +98,34 @@ function pickRandomCharacter(player) {
   playerData[player]['availableCharacters'].delete(character);
 }
 
+function displayResults() {
+  result.textContent = '';
+
+  for (const player of Object.keys(playerData)) {
+    const container = document.createElement('div');
+    container.className = 'panel result';
+
+    const playerName = document.createElement('p');
+    playerName.textContent = player;
+    container.appendChild(playerName);
+    
+    const characterList = document.createElement('ul');
+    for (const character of playerData[player]['characters']) {
+      const characterEntry = document.createElement('li');
+      characterEntry.textContent = character;
+      characterList.appendChild(characterEntry);
+    }
+
+    container.appendChild(characterList);
+    result.appendChild(container);
+  }
+  
+  result.parentElement.hidden = false;
+}
+
 generateButton.addEventListener('click', () => {
   clearError();
+  result.parentElement.hidden = true;
 
   // clears Players on every new run to prevent trash players on reruns
   Object.keys(playerData).forEach(key => delete playerData[key]);
@@ -119,7 +147,7 @@ generateButton.addEventListener('click', () => {
     }
   }
 
-  console.log(playerData)
+  displayResults();
 });
 
 applyCharactersPresetButton.addEventListener('click', () => {

@@ -7,6 +7,7 @@
   --secondary: #CCC2DC;
   --background: #141218;
   --surface: #2B2930;
+  --surface-light: #36343B;
   --container: #E6E0E9;
   --text: #E6E0E9;
   --primary-hover-text: #EADDFF;
@@ -28,7 +29,7 @@ body {
 }
 
 main {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 2rem auto;
   padding: 0 1rem 3rem;
 }
@@ -182,4 +183,20 @@ textarea:focus, input:focus, select:focus, button:focus {
 .error {
   background-color: var(--error-surface);
   color: var(--error-text);
+}
+
+.result {
+  background-color: var(--surface-light);
+  margin-bottom: 0px;
+}
+
+#result {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 16px;
+
+  p {
+    margin-bottom: 8px;
+  }
 }
