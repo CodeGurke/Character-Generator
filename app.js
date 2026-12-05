@@ -106,9 +106,9 @@ generateButton.addEventListener('click', () => {
   const characterList = new Set(readTextarea(characters));
   const charactersPerPlayerNumber = charactersPerPlayer.value;
   
-  if (playerList.length < 1) showError('Enter at least one player');
-  if (characterList.length < 1) showError('Enter at least one character');
-  if (characterList.length < charactersPerPlayerNumber) showError('There are less characters than characters per player');
+  if (playerList.size < 1) showError('Enter at least one player');
+  if (characterList.size < 1) showError('Enter at least one character');
+  if (characterList.size < charactersPerPlayerNumber) showError('There are less characters than characters per player');
   if (error.hasChildNodes()) return;
 
   for (const player of playerList) {
