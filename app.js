@@ -7,6 +7,7 @@ const result = document.getElementById('result')
 
 const generateButton = document.getElementById('generate-characters-button');
 const applyCharactersPresetButton = document.getElementById('apply-characters-preset-button');
+const copyResultsButton = document.getElementById('copy-results-button');
 
 // format: 'Player Name': {'availableCharacters': [], 'characters': []}
 const playerData = {};
@@ -106,6 +107,7 @@ function displayResults() {
     container.className = 'panel result';
 
     const playerName = document.createElement('p');
+    playerName.style.marginBottom = '8px';
     playerName.textContent = player;
     container.appendChild(playerName);
     
@@ -156,4 +158,19 @@ applyCharactersPresetButton.addEventListener('click', () => {
   if (presetValue.length < 1) return;
 
   characters.value = presets[presetValue]['characters'].join('\n');
+});
+
+copyResultsButton.addEventListener('click', () => {
+  let resultText = '';
+  const playerList = new Set(readTextarea(players));
+
+  for (const player of playerList) {
+    resultText += `${player}\n`;
+
+    for (const character of playerData[player]['characters']) {
+      resultText += `- ${character}\n`;
+    }
+  }
+
+  navigator.clipboard.writeText(resultText.trim());
 });
