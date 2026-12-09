@@ -99,10 +99,25 @@ function pickRandomCharacter(player) {
   playerData[player]['availableCharacters'].delete(character);
 }
 
+function rerollCharacter(player, oldCharacter) {
+  const characterList = [...playerData[player]['availableCharacters']];
+  const currentCharacters = [...playerData[player]['characters']];
+  const newCharacter = characterList[Math.floor(Math.random() * characterList.length)];
+
+  // this is necessary because just removing and adding to set will move all other characters up
+  // this instead keeps all characters at their old position
+  currentCharacters[currentCharacters.indexOf(oldCharacter)] = newCharacter;
+  playerData[player]['characters'] = new Set(currentCharacters);
+  
+  playerData[player]['availableCharacters'].delete(newCharacter);
+}
+
 function displayResults() {
   result.textContent = '';
 
   for (const player of Object.keys(playerData)) {
+    const hasRemainingCharacters = playerData[player]['availableCharacters'].size > 0;
+
     const container = document.createElement('div');
     container.className = 'panel result';
 
@@ -113,9 +128,25 @@ function displayResults() {
     
     const characterList = document.createElement('ul');
     for (const character of playerData[player]['characters']) {
+      const characterRow = document.createElement('div');
+      characterRow.className = 'bar';
+      characterRow.style = 'padding-left: 16px; margin-top: 8px;'
+
       const characterEntry = document.createElement('li');
       characterEntry.textContent = character;
-      characterList.appendChild(characterEntry);
+      characterRow.appendChild(characterEntry);
+
+      const rerollButton = document.createElement('button');
+      rerollButton.textContent = '⟳';
+      rerollButton.className = 'reroll-button';
+      rerollButton.disabled = !hasRemainingCharacters;
+      rerollButton.addEventListener('click', () => {
+        rerollCharacter(player, character);
+        displayResults();
+      });
+      characterRow.appendChild(rerollButton);
+
+      container.appendChild(characterRow);
     }
 
     container.appendChild(characterList);

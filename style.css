@@ -13,6 +13,8 @@
   --primary-hover-text: #EADDFF;
   --error-surface: #F2B8B5;
   --error-text: #601410;
+  --disabled: #49454F;
+  --disabled-text: #938F99;
 }
 
 @supports (font-variation-settings: normal) {
@@ -188,6 +190,21 @@ textarea:focus, input:focus, select:focus, button:focus {
 .result {
   background-color: var(--surface-light);
   margin-bottom: 0px;
+}
+
+.reroll-button {
+  padding: 0 0.5rem 0.25rem;
+}
+
+.reroll-button:disabled {
+  background-color: var(--disabled);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+.reroll-button:disabled:hover {
+  background-color: var(--disabled-text);
+  color: var(--disabled);
 }
 
 #result {
