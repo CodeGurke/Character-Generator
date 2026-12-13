@@ -12,9 +12,15 @@
   <body>
     <main>
       <section class="panel bar">
-        <div class="flex-row">
-          <label for="characters-per-player">Characters per Player</label>
-          <input type="number" id="characters-per-player" min="1" value="1" />
+        <div class="flex-row" style="gap: 2rem;">
+          <div class="flex-row">
+            <label for="characters-per-player">Characters per Player</label>
+            <input type="number" id="characters-per-player" min="1" value="1" />
+          </div>
+          <div class="flex-row" style="gap: 0.5rem;">
+            <label for="unique-characters">Unique Characters</label>
+            <input type="checkbox" id="unique-characters" />
+          </div>
         </div>
 
         <button type="button" id="generate-characters-button">

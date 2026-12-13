@@ -1,4 +1,5 @@
 const charactersPerPlayer = document.getElementById('characters-per-player');
+const uniqueCharacters = document.getElementById('unique-characters');
 const players = document.getElementById('players-input');
 const characters = document.getElementById('characters-input');
 const charactersPreset = document.getElementById('characters-preset-select');
@@ -11,6 +12,7 @@ const copyResultsButton = document.getElementById('copy-results-button');
 
 // format: 'Player Name': {'availableCharacters': [], 'characters': []}
 const playerData = {};
+let uniqueCharacterPool = new Set();
 
 // #region character presets
 
@@ -92,15 +94,17 @@ function readTextarea(area) {
 }
 
 function pickRandomCharacter(player) {
-  const characterList = [...playerData[player]['availableCharacters']];
+  const characterPool = uniqueCharacters.checked ? uniqueCharacterPool : playerData[player]['availableCharacters'];
+  const characterList = [...characterPool];
   const character = characterList[Math.floor(Math.random() * characterList.length)];
 
   playerData[player]['characters'].add(character);
-  playerData[player]['availableCharacters'].delete(character);
+  characterPool.delete(character);
 }
 
 function rerollCharacter(player, oldCharacter) {
-  const characterList = [...playerData[player]['availableCharacters']];
+  const characterPool = uniqueCharacters.checked ? uniqueCharacterPool : playerData[player]['availableCharacters'];
+  const characterList = [...characterPool];
   const currentCharacters = [...playerData[player]['characters']];
   const newCharacter = characterList[Math.floor(Math.random() * characterList.length)];
 
@@ -109,14 +113,15 @@ function rerollCharacter(player, oldCharacter) {
   currentCharacters[currentCharacters.indexOf(oldCharacter)] = newCharacter;
   playerData[player]['characters'] = new Set(currentCharacters);
   
-  playerData[player]['availableCharacters'].delete(newCharacter);
+  if (uniqueCharacters.checked) characterPool.add(oldCharacter);
+  characterPool.delete(newCharacter);
 }
 
 function displayResults() {
   result.textContent = '';
 
   for (const player of Object.keys(playerData)) {
-    const hasRemainingCharacters = playerData[player]['availableCharacters'].size > 0;
+    const hasRemainingCharacters = uniqueCharacters.checked ? uniqueCharacterPool.size > 0 : playerData[player]['availableCharacters'].size > 0;
 
     const container = document.createElement('div');
     container.className = 'panel result';
@@ -166,14 +171,18 @@ generateButton.addEventListener('click', () => {
   const playerList = new Set(readTextarea(players));
   const characterList = new Set(readTextarea(characters));
   const charactersPerPlayerNumber = charactersPerPlayer.value;
+  const uniqueCharactersChecked = uniqueCharacters.checked;
   
   if (playerList.size < 1) showError('Enter at least one player');
   if (characterList.size < 1) showError('Enter at least one character');
   if (characterList.size < charactersPerPlayerNumber) showError('There are less characters than characters per player');
+  if (uniqueCharactersChecked && playerList.size > characterList.size * charactersPerPlayerNumber) showError('There are not enough unique characters for every player');
   if (error.hasChildNodes()) return;
 
+  if (uniqueCharactersChecked) uniqueCharacterPool = new Set(characterList);
+
   for (const player of playerList) {
-    playerData[player] = {'availableCharacters': new Set(characterList), 'characters': new Set()};
+    uniqueCharactersChecked ? playerData[player] = {'characters': new Set()} : playerData[player] = {'availableCharacters': new Set(characterList), 'characters': new Set()};
 
     for (let i = 0; i < charactersPerPlayerNumber; i++) {
       pickRandomCharacter(player);
