@@ -196,7 +196,7 @@ copyResultsButton.addEventListener('click', () => {
   const playerList = new Set(readTextarea(players));
 
   for (const player of playerList) {
-    resultText += `${player}\n`;
+    resultText += `**__${player}__**\n`;
 
     for (const character of playerData[player]['characters']) {
       resultText += `- ${character}\n`;
